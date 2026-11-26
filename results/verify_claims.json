@@ -1426,6 +1426,41 @@
       "detail": "2 checks failed on it"
     },
     {
+      "name": "M7SNAP: the README section is exactly what the summary JSON generates now",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: every copy the snap returned to the letter sheet reads the letters within 0.015 AUC of the original on the same pixels, and each of them read worse before (by more than 0.09)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: only the +12 copy landed elsewhere (more than 10 voxels off) and it reads no letters (AUC under 0.6)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: band mode keeps more of every segment than following centres, with every kept vertex in its band",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: the paired review counts add up and the sign test p follows from them",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: both raters rated the letter references above the blank ones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M7SNAP: the section states the null on the eligible scrolls and the capture radius",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "README: no em or en dashes",
       "ok": true,
       "detail": ""

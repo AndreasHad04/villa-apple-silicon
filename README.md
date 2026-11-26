@@ -1370,3 +1370,50 @@ same pattern. Description only, part of neither rule: averaged over each crop, t
 
 No letters are claimed.
 <!-- R1:END -->
+
+<!-- M7SNAP:BEGIN -->
+
+## Putting segments on the inked surface: the m7 snap, checked on the PHerc. 343 letters (2026-11-26)
+
+reader-v3 sees letters only near the right depth. On the PHerc. 343 letters its contrast halves 7.18 layers below and 6.88 layers above the best reading window (letter mesh read at 11 depth offsets from -12 to +12). The organisers' m7 surface prediction marks the surface those letters sit on: the letter mesh has an m7 run within 1 layer at 90.2% of its letter-box vertices, and m7 reads 210.6 of 255 there. The public segments of the First Letters scrolls do not sit on it. Within 1 layer of an m7 run, median per source:
+
+| segments | sampled | scrolls | vertices within 1 layer of m7 | m7 at the segment (0-255) |
+|---|---|---|---|---|
+| pscamillo meshes | 13 | 7 | 44.1% | 85.9 |
+| ketchupbyheinz patches | 13 | 12 | 44.6% | 88.9 |
+| our VC3D traces | 13 | 12 | 40.8% | 83.6 |
+| PHerc. 343 letter mesh | 1 | 1 | 67.4% (90.2% in the letter boxes) | 147.9 (210.6 in the letter boxes) |
+
+`firstletters/snap_m7.py` (one file next to `render_tifxyz.py`) moves a tifxyz segment onto the m7 surface of its scan. Per vertex it reads m7 at 15 layers on either side along the renderer's normal, follows one m7 band from vertex to vertex (a neighbour joins when its band shares a layer with the band it is reached from), smooths the offsets without leaving the band, and cuts the segment where neighbouring vertices sit on different sheets, so no rendered quad spans two sheets.
+
+**Ink control on PHerc. 343.** The letter mesh moved along its own normals so the letters leave reader-v3's depth window, then snapped. Letter-box AUC (box pixels against a ring around them), same reading recipe throughout:
+
+| moved by (layers) | moved copy | snapped copy | original on the same pixels | snapped letter vertices: median distance to the original (voxels) |
+|---|---|---|---|---|
+| +6 | 0.6311 | 0.7385 | 0.7389 | 0.5 |
+| +9 | 0.5597 | 0.7408 | 0.7370 | 0.5 |
+| +12 | 0.5555 | 0.5286 | 0.7257 | 17.0 |
+| -12 | 0.5335 | 0.7465 | 0.7371 | 0.5 |
+
+Moved +12 the copy lands on the next sheet up (17.0 voxels from the letters) and reads nothing there: the snap brings a segment back when it is within about half a sheet spacing of its sheet, and otherwise puts it on the neighbouring sheet, which is still a sheet surface.
+
+**Area kept.** Following run centres cuts a segment wherever neighbouring centres differ by more than 3 layers, which happens inside one band because run centres jitter. Following shared band layers keeps much more:
+
+| segment | share of vertices kept, centres | kept, shared layers | inside the vertex's own band, shared layers |
+|---|---|---|---|
+| PHerc0800 pscamillo z14672_w040 | 0.575 | 0.746 | 1.000 |
+| PHerc0813 pscamillo z13088_w100 | 0.564 | 0.761 | 1.000 |
+| PHerc0257 ketchupbyheinz 5170_5554_5660 | 0.535 | 0.732 | 1.000 |
+
+On PHerc. 343 the band-following copies read the letters as well (AUC 0.7395 and 0.7434 against 0.7375 and 0.7372 for the original on the same pixels) with 0.632 and 0.616 of the canvas valid, against 0.515 and 0.509 when following centres. Their surfaces are bumpier: on the three segments above the offset changes by 1.466 to 1.928 layers between neighbouring vertices, against 0.87 to 1.273 when following centres, well inside reader-v3's depth tolerance.
+
+**On the eligible scrolls.** 387 public segments snapped (by nearest run, then following centres): the median keeps 50.9% of its vertices (57.9% following centres), and m7 at the snapped surface is 4.287 times its median along the profile (30 segments sampled). A blinded paired review then compared snapped and original maps of the same square: 120 pairs from 48 segments on 7 scrolls, two raters, sealed key, 9 letter and 4 blank reference tiles mixed in. The snapped map was rated higher in 15 pairs, the original in 18, 87 tied (sign test p 0.73). Both raters rated the letter references above the blanks (rater A 3.0 against 0.5, rater B 2.5 against 1.0). So on these segments the reading window already sat close enough, and snapping showed no hidden letters. It matters where a segment sits more than about 5 layers from the nearest sheet surface, where reader-v3's contrast is already falling (AUC 0.63 moved +6 above).
+
+**Limits.** m7 bands are about 4 layers thick and touching sheets merge into one band. The capture radius is half the sheet spacing. No letters were found on the eligible scrolls with it so far.
+
+```
+python firstletters/snap_m7.py SEGMENT_DIR VOLUME_URL OUT_DIR           # band mode, the default
+python firstletters/snap_m7.py SEGMENT_DIR VOLUME_URL OUT_DIR --mode track
+```
+
+<!-- M7SNAP:END -->

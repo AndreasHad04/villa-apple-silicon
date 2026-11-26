@@ -1051,6 +1051,40 @@ else:
     _f1c["a483"]["cf"]["ok"] = _f1c["a483"]["cf"]["ok"][:1]
     ck("R1 control: a planted defect (one PHerc0483A candidate region dropped) is caught", _m1.section(_f1c) != _r1t)
 
+print("\nM7SNAP (segments snapped onto the m7 surface prediction: PHerc. 343 ink control, area, paired review)")
+_mj = R / "results" / "flscreen" / "m7snap_summary.json"
+if not _mj.exists() or "<!-- M7SNAP:BEGIN -->" not in README:
+    print("  NOTE: M7SNAP not published here, not checked")
+else:
+    import importlib.util as _ilu4
+    from math import comb as _cb4
+    _gen4 = next(p for p in (R / "ops" / "make_m7snap_section.py", R / "bench" / "make_m7snap_section.py") if p.exists())
+    _sp4 = _ilu4.spec_from_file_location("make_m7snap_section", _gen4); _mm = _ilu4.module_from_spec(_sp4); _sp4.loader.exec_module(_mm)
+    _ms = json.loads(_mj.read_text())
+    _msec = README[README.index(_mm.BEGIN):README.index(_mm.END) + len(_mm.END)]
+    ck("M7SNAP: the README section is exactly what the summary JSON generates now", _msec + "\n" == _mm.section_text(_ms))
+    if (R / "results" / "flscreen" / "m7ink" / "m7ink.json").exists():
+        ck("M7SNAP: the summary is exactly what the raw results give now", _mm.build_summary(R) == _ms)
+    else:
+        print("  NOTE: raw results are not in this repo; the summary is checked against its own invariants only")
+    _sh = {r["tag"]: r for r in _ms["shifts"]}
+    ck("M7SNAP: every copy the snap returned to the letter sheet reads the letters within 0.015 AUC of the original on the same pixels, and each of them read worse before (by more than 0.09)",
+       all(abs(r["snapped_auc"] - r["original_auc"]) <= 0.015 and r["moved_auc"] < r["original_auc"] - 0.09
+           for r in _sh.values() if r["dist_median"] <= 1.5))
+    ck("M7SNAP: only the +12 copy landed elsewhere (more than 10 voxels off) and it reads no letters (AUC under 0.6)",
+       _sh["n343_p12"]["dist_median"] > 10 and _sh["n343_p12"]["snapped_auc"] < 0.6
+       and sum(r["dist_median"] > 1.5 for r in _sh.values()) == 1)
+    ck("M7SNAP: band mode keeps more of every segment than following centres, with every kept vertex in its band",
+       all(m["band"]["kept"] > m["track"]["kept"] and m["band"]["in_band"] == 1.0 for m in _ms["modes"]))
+    _rv4 = _ms["review"]
+    _n4, _k4 = _rv4["m7_higher"] + _rv4["orig_higher"], min(_rv4["m7_higher"], _rv4["orig_higher"])
+    ck("M7SNAP: the paired review counts add up and the sign test p follows from them",
+       _rv4["m7_higher"] + _rv4["orig_higher"] + _rv4["tied"] == _rv4["pairs"]
+       and abs(min(1.0, 2 * sum(_cb4(_n4, i) for i in range(_k4 + 1)) / 2 ** _n4) - _rv4["sign_p"]) < 1e-4)
+    ck("M7SNAP: both raters rated the letter references above the blank ones", all(r["letters"] > r["blanks"] for r in _rv4["refs"]))
+    ck("M7SNAP: the section states the null on the eligible scrolls and the capture radius",
+       has(_msec, "No letters were found", "half the sheet spacing", "sign test p"))
+
 print("\nHYGIENE")
 for k, t in ALL.items():
     ck(f"{k}: no em or en dashes",

@@ -1,0 +1,225 @@
+{
+ "depth": {
+  "minus": 7.18,
+  "plus": 6.88
+ },
+ "align": {
+  "sources": {
+   "ks": {
+    "units": 13,
+    "scrolls": 12,
+    "within1_median": 0.446,
+    "m7_at_mesh_median": 88.9
+   },
+   "psc": {
+    "units": 13,
+    "scrolls": 7,
+    "within1_median": 0.441,
+    "m7_at_mesh_median": 85.9
+   },
+   "vt": {
+    "units": 13,
+    "scrolls": 12,
+    "within1_median": 0.408,
+    "m7_at_mesh_median": 83.6
+   }
+  },
+  "nieuwlaar": {
+   "vertices": 26749,
+   "within1": 0.674,
+   "m7_at_mesh": 147.9,
+   "letter_box_vertices": 4852,
+   "letter_within1": 0.902,
+   "letter_m7_at_mesh": 210.6
+  }
+ },
+ "shifts": [
+  {
+   "tag": "n343_p6",
+   "shift": "+6",
+   "moved_auc": 0.6311,
+   "snapped_auc": 0.7385,
+   "original_auc": 0.7389,
+   "dist_median": 0.5,
+   "within_1_5": 0.897,
+   "valid_share": 0.528
+  },
+  {
+   "tag": "n343_p9",
+   "shift": "+9",
+   "moved_auc": 0.5597,
+   "snapped_auc": 0.7408,
+   "original_auc": 0.737,
+   "dist_median": 0.5,
+   "within_1_5": 0.898,
+   "valid_share": 0.515
+  },
+  {
+   "tag": "n343_p12",
+   "shift": "+12",
+   "moved_auc": 0.5555,
+   "snapped_auc": 0.5286,
+   "original_auc": 0.7257,
+   "dist_median": 17.0,
+   "within_1_5": 0.018,
+   "valid_share": 0.457
+  },
+  {
+   "tag": "n343_m12",
+   "shift": "-12",
+   "moved_auc": 0.5335,
+   "snapped_auc": 0.7465,
+   "original_auc": 0.7371,
+   "dist_median": 0.5,
+   "within_1_5": 0.901,
+   "valid_share": 0.509
+  }
+ ],
+ "band_ink": {
+  "p9": {
+   "auc": 0.7395,
+   "original_auc": 0.7375,
+   "valid_share": 0.632
+  },
+  "m12": {
+   "auc": 0.7434,
+   "original_auc": 0.7372,
+   "valid_share": 0.616
+  }
+ },
+ "modes": [
+  {
+   "tag": "0800",
+   "label": "PHerc0800 pscamillo z14672_w040",
+   "track": {
+    "kept": 0.575,
+    "components": 5,
+    "in_band": 0.943,
+    "roughness": 0.87,
+    "curvature": 1.062,
+    "offset_median": 3.5,
+    "offset_abs_p90": 12.75
+   },
+   "overlap": {
+    "kept": 0.746,
+    "components": 2,
+    "in_band": 0.881,
+    "roughness": 1.311,
+    "curvature": 1.712,
+    "offset_median": 5.0,
+    "offset_abs_p90": 13.0
+   },
+   "band": {
+    "kept": 0.746,
+    "components": 2,
+    "in_band": 1.0,
+    "roughness": 1.466,
+    "curvature": 1.829,
+    "offset_median": 5.0,
+    "offset_abs_p90": 12.66
+   }
+  },
+  {
+   "tag": "0813",
+   "label": "PHerc0813 pscamillo z13088_w100",
+   "track": {
+    "kept": 0.564,
+    "components": 19,
+    "in_band": 0.893,
+    "roughness": 1.001,
+    "curvature": 1.321,
+    "offset_median": -1.0,
+    "offset_abs_p90": 12.5
+   },
+   "overlap": {
+    "kept": 0.761,
+    "components": 5,
+    "in_band": 0.829,
+    "roughness": 1.397,
+    "curvature": 1.861,
+    "offset_median": -1.0,
+    "offset_abs_p90": 12.0
+   },
+   "band": {
+    "kept": 0.761,
+    "components": 5,
+    "in_band": 1.0,
+    "roughness": 1.644,
+    "curvature": 2.133,
+    "offset_median": -1.09,
+    "offset_abs_p90": 11.85
+   }
+  },
+  {
+   "tag": "0257",
+   "label": "PHerc0257 ketchupbyheinz 5170_5554_5660",
+   "track": {
+    "kept": 0.535,
+    "components": 3,
+    "in_band": 0.884,
+    "roughness": 1.273,
+    "curvature": 1.628,
+    "offset_median": 0.0,
+    "offset_abs_p90": 12.5
+   },
+   "overlap": {
+    "kept": 0.732,
+    "components": 1,
+    "in_band": 0.816,
+    "roughness": 1.634,
+    "curvature": 2.099,
+    "offset_median": -2.0,
+    "offset_abs_p90": 12.5
+   },
+   "band": {
+    "kept": 0.732,
+    "components": 1,
+    "in_band": 1.0,
+    "roughness": 1.928,
+    "curvature": 2.461,
+    "offset_median": -2.05,
+    "offset_abs_p90": 12.33
+   }
+  }
+ ],
+ "roughness": {
+  "track": [
+   0.87,
+   1.273
+  ],
+  "band": [
+   1.466,
+   1.928
+  ]
+ },
+ "eligible": {
+  "snapped": 387,
+  "kept_median": 0.509,
+  "kept_median_track": 0.579,
+  "sample": 30,
+  "ratio_median": 4.287
+ },
+ "review": {
+  "pairs": 120,
+  "m7_higher": 15,
+  "orig_higher": 18,
+  "tied": 87,
+  "sign_p": 0.72833,
+  "meshes": 48,
+  "scrolls": 7,
+  "ref_letters": 9,
+  "ref_blanks": 4,
+  "refs": [
+   {
+    "rater": "A",
+    "letters": 3.0,
+    "blanks": 0.5
+   },
+   {
+    "rater": "B",
+    "letters": 2.5,
+    "blanks": 1.0
+   }
+  ]
+ }
+}
