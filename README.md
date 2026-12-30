@@ -913,7 +913,7 @@ than the real ink (AUC 0.81 to 0.90), while a plain brightness bump is not detec
 fires harder on depth-disordered texture than on ink paints blobs wherever a surface is disordered.
 
 So on this scan type what stands between ink_9um and letters is not its ability to draw strokes but its sensitivity,
-and its response to depth disorder. A fine-tune aimed at that second part is running.
+and its response to depth disorder.
 
 Limits: 113 keV scans only (the one 116 keV crop had no room for a row of letters clear of its own ink); the planted
 ink is real but tiled from 32-pixel patches of tracings about 1 mm wide, and the model detects it less well than real
@@ -1029,7 +1029,7 @@ image from our maps with the statistics published in his sidecar:
 Pre-registered before any ink model ran on this render: `results/nieuwlaar/PREREGISTRATION_MAC.md` (original text
 sha256 `607f4ec2e22da4d7`; one amendment, after two timing runs, changed no endpoint, threshold or arm).
 **Limits.** This uses his published statistics. The pre-registered primary recomputes them from our own maps at all
-31 depths (248 model runs) and has not finished yet; it will be reported here whatever it shows. Our image is not
+31 depths (248 model runs). It was stopped after 29 of its 65 steps, so it has no result. Our image is not
 bit-identical to his.
 <!-- NL343:END -->
 
