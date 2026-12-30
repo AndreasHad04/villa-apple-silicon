@@ -1364,7 +1364,7 @@ depth order and the 180 degree negative):
 | PHerc0483A flags | neighbour depth | 20261040 | VALID (control passed) | 5 of 5 | PHerc0483A pt27, PHerc0483A pt33, PHerc0483A pt39 |
 | those that passed it | blind side | 20261041 | VALID (control passed) | 4 of 5 | PHerc0483A pt27, PHerc0483A pt33 |
 
-Candidate regions from these checks: PHerc0175A pt38, PHerc0483A pt27, PHerc0483A pt33, PHerc0490A pt13. A candidate is a region for closer study, not a reading: the checks
+Candidate regions from these checks: PHerc0175A pt38, PHerc0483A pt27, PHerc0483A pt33, PHerc0490A pt13. A candidate is a region for closer study: the checks
 are necessary, not sufficient, and in the earlier PHerc0800 confirmation (void, its control failed) 7 of 9 windows met the
 same pattern. Description only, part of neither rule: averaged over each crop, the blind-side map is 1.58 times as bright as the reading-side map on PHerc0490A pt13, 1.17 on PHerc0175A pt38, 0.96 on PHerc0483A pt33 and 0.94 on PHerc0483A pt27, against 0.71 on the PHerc0343 control, whose letters are on the reading face. No candidate is as much dimmer on the blind side as the control, and two are brighter there.
 
