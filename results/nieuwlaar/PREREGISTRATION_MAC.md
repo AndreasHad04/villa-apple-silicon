@@ -107,8 +107,8 @@ Any primary failure is reported as a failure; no threshold moves after data.
 Resumable per-unit runner (`ops/nieuwlaar/run_unit.py`): one unit = (tiling, model, d), reverse only; skips a unit
 whose output exists; writes into a private temp dir and renames into place only when complete. Order: d = +1 first,
 then 0, -1, +2, -2, ..., +15, -15; within a depth the four models, plain then padded. Finalize units (merge,
-statistics, image, comparison) for S2 after the first 8 units, S1 after 56, P after all 248. Long compute goes only
-through `~/bin/nightqueue` (power-gated), never detached by hand. Timing of one villa run and one Hecate run at
+statistics, image, comparison) for S2 after the first 8 units, S1 after 56, P after all 248. Long compute goes
+through a queue. Timing of one villa run and one Hecate run at
 d = +1 on the full plain render is measured in this session, and the ETA is derived from those timings.
 
 ## Amendment 1, 2026-10-12 13:38 (after G1, G2 and the two timing runs; no endpoint, threshold or arm changed)

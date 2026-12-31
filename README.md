@@ -174,9 +174,8 @@ Agreement at the documented setting ranges from **0.1591 to 0.9522** (median
 0.7474); at the best window it is 0.8525 to 0.99 (median 0.9698). On the worst
 segment the documented window drops agreement to **0.1591**.
 
-Each comparison window was chosen automatically as a high-variance region of
-villa's own reference, never by hand, and every offset on every segment was
-also scored against a **shuffled** copy of that reference. That floor never
+Each comparison window is a high-variance region of villa's own reference,
+picked by one fixed rule, and every offset on every segment was also scored against a **shuffled** copy of that reference. That floor never
 exceeds **0.0022**.
 
 ![agreement against START_LAYER](figures/start_layer_vs_reference.png)
@@ -1058,7 +1057,7 @@ that meet it at least 2 times as often as a copy shifted half a sheet, and at le
 **What the open data lacks.** These are First Letters scrolls. In the open-data `metadata.json`, for PHerc0483B, PHerc0175A, PHerc0483A, PHerc0175B and PHerc0490A it lists no segments, no umbilicus and no lasagna data, and the volume comes with the CT, the m7 surface prediction and its normal grids only.
 villa's spiral fitting needs an umbilicus to start, so it cannot run on them as published.
 
-**Why not estimate an umbilicus first.** Two automatic estimators that read the m7 surface prediction were registered
+**Why not estimate an umbilicus first.** Two estimators that read the m7 surface prediction were registered
 and then scored blind on the 4 scrolls that have a published umbilicus
 (PHerc0125, PHerc0211, PHerc0343 and PHerc0826), against a bar of a median distance of at most 40 and a maximum of at
 most 100 level-0 voxels. The first gave a median of 349.7 and a maximum of 3303.1 over

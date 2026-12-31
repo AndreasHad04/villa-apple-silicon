@@ -6,7 +6,7 @@
 
 **After this PR:** The README says to centre the window, `START_LAYER=23`, `END_LAYER=85` for the 109-layer surface volumes in the bucket, and states what that is worth.
 
-**Proof:** 15 measurements across 4 scrolls, each with its own published `new_canon_autoresearch_recipe` prediction. The comparison window on each was chosen automatically as a high-variance region of your own reference, not by hand. **The best window beats `START_LAYER=1` in 15 of 15**, best START_LAYER runs 21 to 25, and agreement at the documented setting ranges from **0.1591 to 0.9522** against 0.8525 to 0.99 at the best window. The four rows below are one representative segment per scroll.
+**Proof:** 15 measurements across 4 scrolls, each with its own published `new_canon_autoresearch_recipe` prediction. The comparison window on each is a high-variance region of your own reference, picked by one fixed rule. **The best window beats `START_LAYER=1` in 15 of 15**, best START_LAYER runs 21 to 25, and agreement at the documented setting ranges from **0.1591 to 0.9522** against 0.8525 to 0.99 at the best window. The four rows below are one representative segment per scroll.
 
 | scroll, segment | r at START_LAYER 1 | best START_LAYER | r there |
 |---|---|---|---|
